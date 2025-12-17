@@ -1,0 +1,183 @@
+RegWrite(1)
+0 > nothing
+1 > write
+
+RegDst(1)
+0 > Rx
+1 > R15
+
+selB(2)
+00 > Rz
+01 > signed extension Imm8
+10 > zero extenSion Imm5
+11 > Unused
+
+WbData(2)
+00 > Ram Result
+01 > ALU Result
+10 > PC + 3
+11 > Unused
+
+MemWirte(1)
+0 > disable writing
+1 > Write to memory
+
+MemRead(1) 
+0 > disable Reading
+1 > Read memory
+
+ALUOp(4)
+0000 > XOR
+0001 > AND
+0010 > OR
+0011 > CAND
+0100 > ADD
+0101 > SEQ
+0110 > NADD
+0111 > SLT
+1000 > SRA
+1001 > SRL
+1010 > SLL
+1011 > ROR
+
+BranchSel(3)
+000 > addSel (not a branch instruction)
+001 > BEQ
+010 > BNE
+011 > BLT
+100 > BGE
+101 > unused
+110 > unused
+111 > unused
+
+addsel(2)
+00 > PC + 3
+01 > PC + Imm8
+10 > PC + Imm16
+11 > unused
+
+
+----------------------|R type|-----------------------
+addsel_BranchSel_ALUOp_MemRead_MemWirte_WbData_selB_RegDst_RegWrite
+AND OP = 0 (Rx = Ry & Rz || Rx,Ry,Rz)
+00_000_0001_0_0_01_00_0_1 >> 0 0000 0001 0001 0001'b >> 0x00111
+
+CAND OP = 1 (Rx = ~Ry & Rz || Rx,Ry,Rz)
+00_000_0011_0_0_01_00_0_1 >> 0 0000 0011 0001 0001'b >> 0x00311
+
+OR OP = 2 (Rx = Ry | Rz || Rx,Ry,Rz)
+00_000_0010_0_0_01_00_0_1 >> 0 0000 0010 0001 0001'b >> 0x00211
+
+
+XOR OP = 3 (Rx = Ry | Rz || Rx,Ry,Rz)
+00_000_0000_0_0_01_00_0_1 >> 0 0000 0000 0001 0001'b >> 0x00011
+
+
+ADD OP = 4 (Rx = Ry + Rz || Rx,Ry,Rz)
+00_000_0100_0_0_01_00_0_1 >> 0 0000 0100 0001 0001'b >> 0x00411
+
+
+NADD OP = 5 (Rx = –Ry + Rz  || Rx,Ry,Rz)
+00_000_0110_0_0_01_00_0_1 >> 0 0000 0110 0001 0001'b >> 0x00611
+
+
+SEQ OP = 6 (Rx = (Ry == Rz)  || Rx,Ry,Rz)
+00_000_0101_0_0_01_00_0_1 >> 0 0000 0110 0001 0001'b >> 0x00511
+
+
+SLT OP = 7 (Rx = (Ry < Rz)  || Rx,Ry,Rz)
+00_000_0111_0_0_01_00_0_1 >> 0 0000 0111 0001 0001'b >> 0x00711
+
+--------------------------|R type|--------------------------
+addsel_BranchSel_ALUOp_MemRead_MemWirte_WbData_selB_RegDst_RegWrite
+
+ANDI OP = 8 (Rx = Ry & Imm8 || Rx,Ry,Imm8)
+00_000_0001_0_0_01_01_0_1 >> 0 0000 0001 0001 0101'b >> 0x00115
+
+CANDI OP = 9 (Rx = ~ Ry & Imm8  || Rx,Ry,Imm8)
+00_000_0011_0_0_01_01_0_1 >> 0 0000 0011 0001 0101'b >> 0x00315
+
+ORI OP = 10 (Rx = Ry | Imm8 || Rx,Ry,Imm8)
+00_000_0010_0_0_01_01_0_1 >> 0 0000 0010 0001 0101'b >> 0x00215
+
+
+XORI OP = 11 (Rx = Ry ^ Imm8 || Rx,Ry,Imm8)
+00_000_0000_0_0_01_01_0_1 >> 0 0000 0000 0001 0101'b >> 0x00015
+
+
+ADDI OP = 12 (Rx = Ry + Imm8 || Rx,Ry,Imm8)
+00_000_0100_0_0_01_01_0_1 >> 0 0000 0100 0001 0101'b >> 0x00415
+
+
+NADDI OP = 13 (Rx = –Ry + Imm8 || Rx,Ry,Imm8)
+00_000_0110_0_01_01_0_1 >> 0 0000 0110 0001 0101'b >> 0x00615
+
+
+SEQI OP = 14 (Rx = (Ry == Imm8)  || Rx,Ry,Imm8)
+00_000_0101_0_0_01_01_0_1 >> 0 0000 0101 0001 0101'b >> 0x00515
+
+
+SLTI OP = 15 (Rx = (Ry < Imm8)  || Rx,Ry,Imm8)
+00_000_0111_0_0_01_01_0_1 >> 0 0000 0111 0001 0101'b >> 0x00715
+
+----------shifts---------
+addsel_BranchSel_ALUOp_MemRead_MemWirte_WbData_selB_RegDst_RegWrite
+
+SLL OP = 16 (Rx = Shift_Left_Logical(Ry, Imm8) || Rx,Ry,Imm8)
+00_000_1010_0_0_01_01_0_1 >> 0 0000 1010 0001 0101'b >> 0x00A15
+
+
+SRL OP = 17 (Rx = Shift_Right_Logical(Ry, Imm8) || Rx,Ry,Imm8)
+00_000_1001_0_0_01_01_0_1 >> 0 0000 1001 0001 0101'b >> 0x00915
+
+
+SRA OP = 18 (Rx = Shift_Right_Arithmetic(Ry, Imm8) )  || Rx,Ry,Imm8)
+00_000_1000_0_01_01_0_1 >> 0 0000 1000 0001 0101'b >> 0x00815
+
+
+ROR OP = 19 (Rx = Rotate_Right(Ry, Imm8)   || Rx,Ry,Imm8)
+00_000_1011_0_0_01_01_0_1 >> 0 0000 1011 0001 0101'b >> 0x00B15
+
+--------------Branches-------------------
+
+addsel_BranchSel_ALUOp_MemRead_MemWirte_WbData_selB_RegDst_RegWrite
+
+BEQ OP = 20 (Branch if Rx == Ry ||  (PC += Imm8<<1) )
+01_001_0100_0_0_xx_01_0_0 >> 0 1001 0100 0000 0100'b >> 0x09404
+
+
+BNE OP = 21 (Branch if Rx != Ry ||  (PC += Imm8<<1) )
+01_010_0100_0_0_xx_01_0_0 >> 0 1010 0100 0000 0100'b >> 0x0A404
+
+
+BLT OP = 22 (Branch if Rx < Ry ||  (PC += Imm8<<1) )
+01_011_0100_0_0_xx_01_0_0 >> 0 1011 0100 0000 0100'b >> 0x0B404
+
+
+BGE OP = 23 (Branch if Rx >= Ry ||  (PC += Imm8<<1) )
+01_100_0100_0_0_xx_01_0_0 >> 0 1100 0100 0000 0100'b >> 0x0C404
+
+----------------------------------------------------------
+addsel_BranchSel_ALUOp_MemRead_MemWirte_WbData_selB_RegDst_RegWrite
+
+LW OP = 24 (Rx  four byte MEM[Ry + Imm8] ||  Rx,Ry,Imm8 )
+00_000_0100_1_0_00_01_0_1 >> 0 0000 0100 1000 0101'b >> 0x00485
+
+
+SW OP = 25 (MEM[Ry + Imm8]  four byte Rz ||  Rz,Ry,Imm8 )
+00_000_0100_0_1_00_01_x_0 >> 0 0000 0100 0100 0100'b >> 0x00444
+
+----------------------jump------------------------------
+addsel_BranchSel_ALUOp_MemRead_MemWirte_WbData_selB_RegDst_RegWrite
+
+J OP = 26 (PC = PC + signed(Imm16<<1)  ||  Imm16 )
+10_000_xxxx_0_0_xx_xx_x_0 >> 1 0000 xxxx 00xx xxx0'b >> 0x10000
+
+
+JAL OP = 27 (R15 = PC + 3; PC=PC+signed(Imm16<<1)  ||  Imm16 )
+10_000_0100_0_0_10_xx_1_1 >> 1 0000 0100 0010 0011'b >> 0x10423
+
+the control signals with xx are not used in this instruction so I put them as zeros since they does not affect the instruction
+
+
+
